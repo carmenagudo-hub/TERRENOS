@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREDIOS AZUAY | Azuay · Ecuador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+  <div class="halo-blush" aria-hidden="true"></div>
+  <div class="fondo-foto" aria-hidden="true"></div>
+  <div class="velo-fondo" aria-hidden="true"></div>
+
+  <!-- Cuadro de diálogo retro estilo Nintendo al iniciar -->
+  <div class="nintendo-dialogo-overlay" id="nintendo-dialogo-overlay" role="dialog" aria-modal="true" aria-label="Introducción PREDIOS AZUAY">
+    <div class="nintendo-dialogo-caja" id="nintendo-dialogo-caja">
+      <div class="nintendo-dialogo-cabecera">
+        <span class="nintendo-etiqueta-pantalla" id="nintendo-paso-indicador">PANTALLA 1 / 3</span>
+        <div class="nintendo-controles-top">
+          <button type="button" class="nintendo-btn-mini" id="nintendo-btn-sonido" aria-label="Silenciar o activar sonido">
+            SONIDO: ON
+          </button>
+          <button type="button" class="nintendo-btn-mini nintendo-btn-saltar" id="nintendo-btn-saltar">
+            SALTAR ▸▸
+          </button>
+        </div>
+      </div>
+
+      <p class="nintendo-dialogo-texto" id="nintendo-dialogo-texto"></p>
+
+      <div class="nintendo-dialogo-pie">
+        <span class="nintendo-pista-teclado" id="nintendo-pista-teclado">Escribiendo...</span>
+        <button type="button" class="nintendo-btn-avanzar" id="nintendo-btn-avanzar">
+          SIGUIENTE ▾
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagina-wrap" id="top-pagina">
+    <header class="cabecera-hero">
+      <div class="badge">AZUAY · ECUADOR</div>
+      <h1 class="titulo">PREDIOS <span>AZUAY</span></h1>
+      <p class="subtitulo">
+        Encuentra tu lote ideal por parroquia, metraje y presupuesto, o analiza el mercado inmobiliario con métricas reales al instante.
+      </p>
+    </header>
+
+    <main class="escenario-inicial" id="escenario-principal">
+      <div class="mapa-contorno-wrap" id="mapa-contorno-wrap">
+        <div class="barra-estado-mapa" id="barra-estado-mapa">
+          <span class="badge-estado" id="badge-zonas-activas">0 zonas activas</span>
+          <span class="badge-estado" id="badge-lotes-disponibles">0 lotes disponibles</span>
+        </div>
+
+        <svg class="svg-contorno" viewBox="0 0 820 560" aria-label="Mapa de parroquias de Azuay">
+          <defs>
+            <radialGradient id="blush-zona-iluminada" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.08" />
+            </radialGradient>
+          </defs>
+
+          <path id="div-Molleturo" class="division-parroquia" style="--dx:-240px; --dy:-190px;"
+            d="M145,22 L192,22 L205,78 L252,112 L292,135 L336,128 L334,198 L298,252 L252,272 L185,268 L128,288 L72,262 L58,205 L112,168 L138,112 Z"
+            onclick="seleccionarParroquia('Molleturo')" />
+          <text x="208" y="176" class="nombre-division">MOLLETURO</text>
+
+          <path id="div-Chaucha" class="division-parroquia" style="--dx:-260px; --dy:150px;"
+            d="M72,262 L128,288 L185,268 L252,272 L298,252 L318,295 L286,348 L242,418 L188,412 L138,378 L88,342 Z"
+            onclick="seleccionarParroquia('Chaucha')" />
+          <text x="192" y="342" class="nombre-division">CHAUCHA</text>
+
+          <path id="div-Sayausi" class="division-parroquia" style="--dx:-110px; --dy:-220px;"
+            d="M336,128 L428,156 L488,162 L538,188 L565,222 L532,268 L482,278 L425,278 L368,288 L318,295 L298,252 L334,198 Z"
+            onclick="seleccionarParroquia('Sayausi')" />
+          <text x="434" y="218" class="nombre-division">SAYAUSI</text>
+
+          <path id="div-San Joaquin" class="division-parroquia" style="--dx:-190px; --dy:45px;"
+            d="M318,295 L368,288 L425,278 L482,278 L532,268 L552,315 L522,342 L458,342 L392,348 L335,342 L286,348 Z"
+            onclick="seleccionarParroquia('San Joaquin')" />
+          <text x="415" y="316" class="nombre-division">SAN JOAQUIN</text>
+
+          <path id="div-Banos" class="division-parroquia" style="--dx:-170px; --dy:210px;"
+            d="M286,348 L335,342 L392,348 L458,342 L522,342 L568,332 L556,376 L488,392 L412,418 L345,456 L278,452 L242,418 Z"
+            onclick="seleccionarParroquia('Banos')" />
+          <text x="392" y="395" class="nombre-division">BAÑOS</text>
+
+          <path id="div-Tarqui" class="division-parroquia" style="--dx:120px; --dy:210px;"
+            d="M556,376 L622,368 L678,378 L665,432 L612,442 L542,445 L465,456 L412,418 L488,392 Z"
+            onclick="seleccionarParroquia('Tarqui')" />
+          <text x="562" y="412" class="nombre-division">TARQUI</text>
+
+          <path id="div-Victoria del Portete" class="division-parroquia" style="--dx:-60px; --dy:240px;"
+            d="M412,418 L465,456 L542,445 L582,468 L568,512 L505,522 L438,516 L372,492 L345,456 Z"
+            onclick="seleccionarParroquia('Victoria del Portete')" />
+          <text x="478" y="476" class="nombre-division">VICTORIA DEL</text>
+          <text x="478" y="489" class="nombre-division">PORTETE (IRQUIS)</text>
+
+          <path id="div-Cumbe" class="division-parroquia" style="--dx:140px; --dy:235px;"
+            d="M582,468 L612,442 L638,448 L636,508 L612,538 L576,536 L568,512 Z"
+            onclick="seleccionarParroquia('Cumbe')" />
+          <text x="606" y="492" class="nombre-division">CUMBE</text>
+
+          <path id="div-Quingeo" class="division-parroquia" style="--dx:240px; --dy:195px;"
+            d="M678,378 L724,386 L732,442 L702,486 L656,512 L636,508 L638,448 L665,432 Z"
+            onclick="seleccionarParroquia('Quingeo')" />
+          <text x="684" y="454" class="nombre-division">QUINGEO</text>
+
+          <path id="div-Cuenca" class="division-parroquia" style="--dx:0px; --dy:-140px;"
+            d="M552,315 L576,276 L618,284 L646,302 L632,334 L592,344 L568,332 Z"
+            onclick="seleccionarParroquia('Cuenca')" />
+          <text x="602" y="314" class="nombre-division">CUENCA</text>
+
+          <path id="div-Turi" class="division-parroquia" style="--dx:40px; --dy:175px;"
+            d="M568,332 L592,344 L616,342 L612,368 L556,376 Z"
+            onclick="seleccionarParroquia('Turi')" />
+          <text x="588" y="356" class="nombre-division">TURI</text>
+
+          <path id="div-El Valle" class="division-parroquia" style="--dx:175px; --dy:150px;"
+            d="M616,342 L632,334 L668,338 L678,378 L622,368 L612,368 Z"
+            onclick="seleccionarParroquia('El Valle')" />
+          <text x="646" y="356" class="nombre-division">VALLE</text>
+
+          <path id="div-Santa Ana" class="division-parroquia" style="--dx:245px; --dy:145px;"
+            d="M678,342 L718,344 L738,374 L724,386 L678,378 Z"
+            onclick="seleccionarParroquia('Santa Ana')" />
+          <text x="708" y="366" class="nombre-division">SANTA ANA</text>
+
+          <path id="div-Paccha" class="division-parroquia" style="--dx:225px; --dy:45px;"
+            d="M646,302 L688,304 L708,322 L678,342 L632,334 Z"
+            onclick="seleccionarParroquia('Paccha')" />
+          <text x="670" y="322" class="nombre-division">PACCHA</text>
+
+          <path id="div-Nulti" class="division-parroquia" style="--dx:265px; --dy:40px;"
+            d="M688,304 L736,296 L754,316 L718,344 L708,322 Z"
+            onclick="seleccionarParroquia('Nulti')" />
+          <text x="722" y="318" class="nombre-division">NULTI</text>
+
+          <path id="div-Llacao" class="division-parroquia" style="--dx:235px; --dy:-75px;"
+            d="M652,276 L696,274 L718,296 L688,304 L646,302 Z"
+            onclick="seleccionarParroquia('Llacao')" />
+          <text x="684" y="290" class="nombre-division">LLACAO</text>
+
+          <path id="div-Ricaurte" class="division-parroquia" style="--dx:165px; --dy:-115px;"
+            d="M618,284 L636,266 L656,272 L652,276 L646,302 Z"
+            onclick="seleccionarParroquia('Ricaurte')" />
+          <text x="638" y="286" class="nombre-division" style="font-size:8.5px;">RICAURTE</text>
+
+          <path id="div-Sidcay" class="division-parroquia" style="--dx:180px; --dy:-180px;"
+            d="M618,244 L652,244 L656,272 L636,266 L618,266 Z"
+            onclick="seleccionarParroquia('Sidcay')" />
+          <text x="636" y="256" class="nombre-division" style="font-size:8.5px;">SIDCAY</text>
+
+          <path id="div-Sinincay" class="division-parroquia" style="--dx:95px; --dy:-165px;"
+            d="M576,276 L588,246 L618,244 L618,266 L636,266 L618,284 Z"
+            onclick="seleccionarParroquia('Sinincay')" />
+          <text x="602" y="266" class="nombre-division" style="font-size:8.5px;">SININCAY</text>
+
+          <path id="div-Chiquintad" class="division-parroquia" style="--dx:110px; --dy:-235px;"
+            d="M506,154 L538,162 L588,208 L618,244 L588,246 L552,212 L506,174 Z"
+            onclick="seleccionarParroquia('Chiquintad')" />
+          <text x="556" y="202" class="nombre-division" style="font-size:9px;">CHIQUINTAD</text>
+
+          <path id="div-Checa" class="division-parroquia" style="--dx:135px; --dy:-255px;"
+            d="M538,128 L586,128 L606,162 L588,208 L538,162 Z"
+            onclick="seleccionarParroquia('Checa')" />
+          <text x="572" y="164" class="nombre-division">CHECA</text>
+
+          <path id="div-Octavio Cordero Palacios" class="division-parroquia" style="--dx:160px; --dy:-140px;"
+            d="M606,162 L646,172 L662,216 L652,244 L618,244 L588,208 Z"
+            onclick="seleccionarParroquia('Octavio Cordero Palacios')" />
+          <text x="626" y="199" text-anchor="middle" class="nombre-division" style="font-size:7.5px; letter-spacing:0.6px;">OCTAVIO CORDERO</text>
+          <text x="626" y="209" text-anchor="middle" class="nombre-division" style="font-size:7.5px; letter-spacing:0.6px;">PALACIOS</text>
+
+          <g id="capa-pines-parroquias" aria-label="Pines de parroquias"></g>
+        </svg>
+
+        <div class="leyenda-pines" id="leyenda-pines">
+          <span><i class="dot-leyenda verde"></i> Disponible</span>
+          <span><i class="dot-leyenda rojo"></i> No disponible</span>
+          <span><i class="dot-leyenda plomo"></i> Inactivo</span>
+        </div>
+      </div>
+
+      <div class="superposicion-mapa">
+        <p class="frase-cursiva-inferior">
+          ¿Cuál será tu lote ideal? Descúbrelo ahora.
+        </p>
+
+        <button
+          type="button"
+          class="btn-predios-titilante"
+          id="btn-abrir-cuenca"
+          onclick="abrirMapaCuenca()"
+        >
+          195 PREDIOS DISPONIBLES
+        </button>
+      </div>
+
+      <section class="panel-lateral-filtros" id="panel-lateral-filtros" aria-label="Filtros y análisis de terrenos">
+        <div class="cuadro-panel" id="cuadro-modo-persona">
+          <h3>Busca tu lote ideal</h3>
+          <p class="sub-panel">Elige una parroquia y filtra según tu preferencia.</p>
+
+          <div class="grid-metricas-manuales">
+            <div class="campo-ideal">
+              <label for="input-metraje-min">Metraje mín. (m²)</label>
+              <input type="number" id="input-metraje-min" min="0" step="50" placeholder="Ej. 1000" />
+            </div>
+            <div class="campo-ideal">
+              <label for="input-metraje-max">Metraje máx. (m²)</label>
+              <input type="number" id="input-metraje-max" min="0" step="100" placeholder="Sin tope" />
+            </div>
+            <div class="campo-ideal">
+              <label for="input-presupuesto-max">Presupuesto máx. ($)</label>
+              <input type="number" id="input-presupuesto-max" min="0" step="5000" placeholder="Ej. 250000" />
+            </div>
+          </div>
+
+          <div class="grid-selectores-looker">
+            <div class="campo-ideal">
+              <label for="select-parroquia-ideal">Parroquia</label>
+              <select id="select-parroquia-ideal">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div class="campo-ideal">
+              <label for="select-servicios-filtro">Servicios básicos</label>
+              <select id="select-servicios-filtro">
+                <option value="todos">Todos</option>
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="campo-ideal">
+              <label for="select-alcantarillado-filtro">Alcantarillado</label>
+              <select id="select-alcantarillado-filtro">
+                <option value="todos">Todos</option>
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="campo-ideal">
+              <label for="select-regularidad-filtro">Plano / regularidad</label>
+              <select id="select-regularidad-filtro">
+                <option value="todos">Todos</option>
+                <option value="Plano">Plano / Regular</option>
+                <option value="Irregular">Irregular</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fila-acciones-ideal">
+            <button type="button" class="btn-limpiar-filtro" id="btn-limpiar-filtros">Limpiar filtros</button>
+            <button type="button" class="btn-volver" onclick="volverMapaEcuador()">← Volver</button>
+          </div>
+        </div>
+
+        <div class="cuadro-panel" id="cuadro-analisis-empresas">
+          <h3>Análisis para empresas</h3>
+          <p class="sub-panel" id="resumen-filtro-actual">Mostrando todos los lotes de la base.</p>
+          <div class="grid-empresa-metricas">
+            <div class="caja-empresa">
+              <span>Lotes que cumplen</span>
+              <strong id="emp-cantidad">—</strong>
+            </div>
+            <div class="caja-empresa">
+              <span>Promedio $/m²</span>
+              <strong id="emp-pm2">—</strong>
+            </div>
+            <div class="caja-empresa">
+              <span>Área total / prom.</span>
+              <strong id="emp-area">—</strong>
+            </div>
+            <div class="caja-empresa">
+              <span>Perfil zona / serv.</span>
+              <strong id="emp-perfil">—</strong>
+            </div>
+          </div>
+          <div class="lista-lotes-empresa" id="lista-lotes-empresa"></div>
+          <div class="detalle-pin-seleccionado" id="detalle-pin-seleccionado" style="display:none;"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="seccion-bloque-extra" id="seccion-dashboard" aria-label="Dashboard estadístico">
+      <div class="cuadro-panel">
+        <div class="cabecera-bloque">
+          <div>
+            <h3>Dashboard estadístico</h3>
+            <p class="sub-panel">Análisis estadístico integral: media, mediana, moda, desviación estándar, CV y gráficos completos.</p>
+          </div>
+          <div class="conclusiones-filtro" id="conclusiones-filtro"></div>
+        </div>
+
+        <div class="grid-empresa-metricas" id="kpis-estadisticos"></div>
+
+        <div class="grid-graficos-extra">
+          <div class="subtarjeta-graf">
+            <h4>1. Distribución porcentual (%) por zona</h4>
+            <p class="sub-panel">Pasa el cursor para ver el porcentaje exacto y cantidad de lotes.</p>
+            <div id="graf-pastel-zonas"></div>
+          </div>
+
+          <div class="subtarjeta-graf">
+            <h4>2. Precio promedio $/m² por parroquia (barras)</h4>
+            <p class="sub-panel">Pasa el cursor a un costado para ver promedio, cantidad y referencia.</p>
+            <div id="graf-barras-zonas"></div>
+          </div>
+
+          <div class="subtarjeta-graf">
+            <h4>3. Gráfico de columnas: Valor promedio ($) por parroquia</h4>
+            <p class="sub-panel">Compara el ticket promedio en USD entre parroquias activas.</p>
+            <div id="graf-columnas-valor"></div>
+          </div>
+
+          <div class="subtarjeta-graf">
+            <h4>4. Boxplot de precio por m² ($/m²)</h4>
+            <p class="sub-panel">Coloca el cursor sobre la caja para ver media, mediana, moda, Q1/Q3 y extremos.</p>
+            <div id="graf-boxplot-pm2"></div>
+          </div>
+
+          <div class="subtarjeta-graf">
+            <h4>5. Polígono de frecuencia y área por metraje (m²)</h4>
+            <p class="sub-panel">Recorre los puntos para ver frecuencia, porcentaje y tramo en m².</p>
+            <div id="graf-poligono-m2"></div>
+          </div>
+
+          <div class="subtarjeta-graf">
+            <h4>6. Dispersión: Área (m²) vs. Precio total ($)</h4>
+            <p class="sub-panel">Relación entre metraje y valor total de los lotes filtrados.</p>
+            <div id="graf-dispersion-area-precio"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion-bloque-extra" id="seccion-vs" aria-label="Comparador tipo VS">
+      <div class="cuadro-panel">
+        <div class="cabecera-bloque-vs">
+          <div>
+            <h3>Comparativa VS: Lote A vs. Lote B</h3>
+            <p class="sub-panel">Selecciona dos predios a cada lado del VS y activa tus criterios de decisión para comparar al instante.</p>
+          </div>
+        </div>
+
+        <div class="fila-chips-modo" id="chips-decision-vs">
+          <button type="button" class="chip-modo" data-modo="pm2">Mejor precio por m²</button>
+          <button type="button" class="chip-modo" data-modo="m2_presupuesto">Más m² por tu presupuesto</button>
+          <button type="button" class="chip-modo" data-modo="servicios">Con servicios</button>
+        </div>
+
+        <div class="fila-selector-vs-centro">
+          <div class="selector-lote-vs">
+            <label for="vs-select-a">Desliza / elige Lote A</label>
+            <select id="vs-select-a" size="4"></select>
+          </div>
+
+          <div class="vs-badge-fijo" id="badge-vs-fijo">VS</div>
+
+          <div class="selector-lote-vs">
+            <label for="vs-select-b">Desliza / elige Lote B</label>
+            <select id="vs-select-b" size="4"></select>
+          </div>
+        </div>
+
+        <div class="arena-vs-productos" id="arena-vs-productos"></div>
+
+        <div class="subtarjeta-graf" style="margin-top:0.85rem;">
+          <div class="cabecera-bloque">
+            <h4>Trazo proporcional de lotes VS (croquis a escala en m²)</h4>
+            <span class="badge-estado" id="badge-vinculo-vs">VS: sin fijar</span>
+          </div>
+          <p class="sub-panel">Formas y croquis geométricos escalados según el área real en m² de los predios en comparativa.</p>
+          <div class="lienzo-croquis-vs" id="lienzo-croquis-vs"></div>
+        </div>
+
+        <div class="subtarjeta-graf" id="vs-bloque-decision" style="margin-top:0.85rem;"></div>
+      </div>
+    </section>
+
+    <!-- Botón de apertura de Regresión Lineal Completa -->
+    <div class="wrap-btn-regresion" id="wrap-btn-regresion">
+      <button
+        type="button"
+        class="btn-tecla-regresion"
+        id="btn-abrir-regresion"
+        onclick="abrirVistaRegresionLineal()"
+      >
+        <span class="btn-tecla-titulo">Analiza Regresión Lineal Completa</span>
+        <span class="btn-tecla-sub">Modelo θ₀, θ₁, error sobre 2m y superficie 3D</span>
+      </button>
+    </div>
+
+    <!-- Vista interna: Análisis de Regresión Lineal Completa (Área vs. Costo) -->
+    <section class="seccion-regresion-lineal" id="seccion-regresion-lineal" aria-label="Análisis de Regresión Lineal Completa (Área vs. Costo)" hidden>
+      <div class="reg-topbar">
+        <div>
+          <div class="badge">MODELO LINEAL · ŷ = θ₀ + θ₁·x</div>
+          <h2 class="reg-titulo-principal">Análisis de Regresión Lineal Completa (Área vs. Costo)</h2>
+          <p class="reg-subtitulo">
+            Evaluación dinámica de parámetros, función objetivo sobre 2m, correlación/determinación, residuos y superficie 3D interactiva.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="btn-tecla-volver"
+          id="btn-volver-dashboard-reg"
+          onclick="cerrarVistaRegresionLineal()"
+        >
+          ← Volver al Dashboard Principal
+        </button>
+      </div>
+
+      <div class="reg-grid-superior">
+        <div class="reg-card">
+          <h3>Muestra y Zona Analizada</h3>
+          <p class="reg-desc">Independiente de los filtros previos. Por defecto analiza toda la base de predios.</p>
+
+          <div class="reg-selector-muestra" id="reg-selector-muestra">
+            <button type="button" class="reg-btn-muestra activo" data-muestra="completa">
+              Base completa (todos los lotes)
+            </button>
+            <button type="button" class="reg-btn-muestra" data-muestra="parroquia">
+              Por parroquia (clic en mini-mapa)
+            </button>
+            <button type="button" class="reg-btn-muestra" data-muestra="filtrada">
+              Muestra filtrada del dashboard
+            </button>
+          </div>
+
+          <div class="reg-zona-header">
+            <span id="reg-etiqueta-muestra">Universo activo: Base completa</span>
+            <strong id="reg-badge-m">m = 0 lotes</strong>
+          </div>
+
+          <div class="reg-minimapa-wrap" id="reg-minimapa-wrap" title="Haz clic en una parroquia para filtrar por zona"></div>
+          <div class="reg-zona-stats" id="reg-zona-stats"></div>
+        </div>
+
+        <div class="reg-card">
+          <div class="reg-card-head">
+            <div>
+              <h3>Parámetros del Modelo (θ₀ y θ₁)</h3>
+              <p class="reg-desc">Ajusta intercepto (θ₀) y pendiente ($/m², θ₁) o calcula el óptimo por Mínimos Cuadrados.</p>
+            </div>
+            <button type="button" class="btn-tecla-optimo" id="btn-calcular-optimo">
+              Calcular Óptimo (Mínimos Cuadrados)
+            </button>
+          </div>
+
+          <div class="reg-controles-theta">
+            <div class="reg-control-box">
+              <div class="reg-control-top">
+                <label for="reg-slider-theta0">Theta 0 (θ₀ · Intercepto $)</label>
+                <input type="number" id="reg-num-theta0" step="100" />
+              </div>
+              <input type="range" id="reg-slider-theta0" />
+              <div class="reg-rango-info" id="reg-rango-theta0"></div>
+            </div>
+
+            <div class="reg-control-box">
+              <div class="reg-control-top">
+                <label for="reg-slider-theta1">Theta 1 (θ₁ · Pendiente $/m²)</label>
+                <input type="number" id="reg-num-theta1" step="0.5" />
+              </div>
+              <input type="range" id="reg-slider-theta1" />
+              <div class="reg-rango-info" id="reg-rango-theta1"></div>
+            </div>
+          </div>
+
+          <div class="reg-ecuacion-banner">
+            <div class="reg-ecuacion-label">Ecuación dinámica del modelo</div>
+            <div class="reg-ecuacion-formula" id="reg-ecuacion-dinamica">ŷ = 0.00 + 0.00 · x</div>
+          </div>
+
+          <div class="reg-objetivo-box" id="reg-objetivo-box"></div>
+        </div>
+      </div>
+
+      <div class="reg-grid-metricas">
+        <div class="reg-card reg-metrica-card">
+          <span class="reg-metrica-tag">Covarianza · Cov(X, Y)</span>
+          <strong class="reg-metrica-valor" id="reg-cov-xy">—</strong>
+          <small class="reg-metrica-sub" id="reg-cov-sub">Área (m²) vs. Costo ($)</small>
+        </div>
+
+        <div class="reg-card reg-metrica-card reg-metrica-anillo">
+          <div class="reg-anillo-wrap">
+            <div class="reg-anillo" id="reg-anillo-r"><span id="reg-r-pct">0%</span></div>
+            <div>
+              <span class="reg-metrica-tag">Correlación de Pearson (r)</span>
+              <strong class="reg-metrica-valor" id="reg-r-val">0.0000</strong>
+              <span class="reg-fuerza-badge" id="reg-r-fuerza">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reg-card reg-metrica-card reg-metrica-anillo">
+          <div class="reg-anillo-wrap">
+            <div class="reg-anillo reg-anillo-r2" id="reg-anillo-r2"><span id="reg-r2-pct">0.0%</span></div>
+            <div>
+              <span class="reg-metrica-tag">Determinación (R²)</span>
+              <strong class="reg-metrica-valor" id="reg-r2-val">0.0000</strong>
+              <small class="reg-metrica-sub">Varianza explicada por Área</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="reg-card reg-comprobacion-card" id="reg-comprobacion-box"></div>
+      </div>
+
+      <div class="reg-grid-graficas">
+        <div class="reg-card reg-graf-card">
+          <div class="reg-card-head">
+            <div>
+              <h3>Gráfica 2D: Dispersión, Recta ŷ = θ₀ + θ₁·x y Residuos</h3>
+              <p class="reg-desc">Puntos reales (#38BDF8), modelo (#34D399), errores verticales punteados y clic para inspeccionar.</p>
+            </div>
+          </div>
+          <div id="reg-graf-2d" class="reg-plot-box"></div>
+        </div>
+
+        <div class="reg-card reg-graf-card">
+          <div class="reg-card-head">
+            <div>
+              <h3>Gráfica 3D: Función Objetivo J(θ₀, θ₁) — "La canasta"</h3>
+              <p class="reg-desc">Arrastra para rotar, usa la rueda para zoom y observa el marcador móvil hacia el mínimo.</p>
+            </div>
+          </div>
+          <div id="reg-graf-3d" class="reg-plot-box"></div>
+        </div>
+      </div>
+
+      <div class="reg-card reg-inspeccion-card" id="reg-inspeccion-lote">
+        <div class="reg-card-head">
+          <div>
+            <h3>Inspección del Lote Seleccionado</h3>
+            <p class="reg-desc">Haz clic en cualquier punto de la gráfica 2D o en cualquier fila de la tabla de errores.</p>
+          </div>
+          <span class="reg-badge-seleccion" id="reg-badge-lote-sel">Sin selección</span>
+        </div>
+        <div class="reg-inspeccion-contenido" id="reg-inspeccion-contenido"></div>
+      </div>
+
+      <div class="reg-card reg-tabla-card">
+        <div class="reg-card-head">
+          <div>
+            <h3>Tabla Completa de Errores Residuales (m Predios)</h3>
+            <p class="reg-desc">Incluye predio, parroquia, área (x), costo real (y), predicción (ŷ), error (e = ŷ − y) y error cuadrático (e²).</p>
+          </div>
+          <span class="reg-badge-seleccion" id="reg-badge-tabla-m">0 filas</span>
+        </div>
+        <div class="reg-tabla-scroll">
+          <table class="reg-tabla" id="reg-tabla-errores">
+            <thead>
+              <tr>
+                <th>Lote / Código</th>
+                <th>Parroquia</th>
+                <th>Área x (m²)</th>
+                <th>Costo Real y ($)</th>
+                <th>Predicción ŷ ($)</th>
+                <th>Error e = ŷ − y ($)</th>
+                <th>Error² e² ($²)</th>
+              </tr>
+            </thead>
+            <tbody id="reg-tbody-errores"></tbody>
+            <tfoot id="reg-tfoot-errores"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-predios" id="footer-predios">
+      <div class="footer-cols">
+        <div>
+          <div class="badge">PREDIOS AZUAY</div>
+          <p class="sub-panel" style="margin-top:0.4rem;">Consulta de lotes y métricas inmobiliarias del Azuay, Ecuador.</p>
+        </div>
+        <div>
+          <h4>Zonas</h4>
+          <ul id="footer-lista-zonas"></ul>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <ul>
+            <li><a href="#panel-lateral-filtros">Filtros y análisis</a></li>
+            <li><a href="#seccion-dashboard">Dashboard estadístico</a></li>
+            <li><a href="#seccion-vs">Comparador VS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Acción</h4>
+          <button type="button" class="btn-limpiar-filtro" id="btn-subir-top">↑ Volver arriba</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="burbuja-pensamiento-cuenca" id="burbuja-pensamiento-cuenca" aria-hidden="true"></div>
+  <div class="tooltip-flotante" id="tooltip-flotante"></div>
+
+  <div class="barra-sticky-vs" id="barra-sticky-vs">
+    <div id="sticky-vs-izq"></div>
+    <strong style="color:#6ee7b7;">VS</strong>
+    <div id="sticky-vs-der" style="text-align:right;"></div>
+  </div>
+
+ <script>
+  const TERRENOS = [{"id": 1, "n": "Steven", "m": 3485.0, "v": 169000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 48.49, "disp": true}, {"id": 2, "n": "Steven", "m": 1333.0, "v": 95000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 71.27, "disp": true}, {"id": 3, "n": "Steven", "m": 4243.0, "v": 45000.0, "z": "Rural", "a": "No", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 10.61, "disp": true}, {"id": 4, "n": "Steven", "m": 1000.0, "v": 63900.0, "z": "Rural", "a": "No", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 63.9, "disp": true}, {"id": 5, "n": "Steven", "m": 160.0, "v": 13500.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 84.38, "disp": true}, {"id": 6, "n": "Jhon", "m": 1860.0, "v": 55000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 29.57, "disp": true}, {"id": 7, "n": "Jhon", "m": 3000.0, "v": 150000.0, "z": "Rural", "a": "Si", "s": "No", "t": "Irregular", "p": "Tarqui", "pm": 50.0, "disp": true}, {"id": 8, "n": "Jhon", "m": 5454.0, "v": 165000.0, "z": "Rural", "a": "No", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 30.25, "disp": true}, {"id": 9, "n": "Jhon", "m": 1600.0, "v": 192000.0, "z": "Rural", "a": "No", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 120.0, "disp": true}, {"id": 10, "n": "Jhon", "m": 1431.0, "v": 78000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 54.51, "disp": true}, {"id": 11, "n": "Alejandro", "m": 1000.0, "v": 90000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 90.0, "disp": true}, {"id": 12, "n": "Alejandro", "m": 9500.0, "v": 330000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 34.74, "disp": true}, {"id": 13, "n": "Alejandro", "m": 6428.0, "v": 152675.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 23.75, "disp": true}, {"id": 14, "n": "Alejandro", "m": 2256.0, "v": 82000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 36.35, "disp": true}, {"id": 15, "n": "Alejandro", "m": 1841.0, "v": 82000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 44.54, "disp": true}, {"id": 16, "n": "Yenedid", "m": 10000.0, "v": 330000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 33.0, "disp": true}, {"id": 17, "n": "Yenedid", "m": 9000.0, "v": 35000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 3.89, "disp": true}, {"id": 18, "n": "Yenedid", "m": 1333.0, "v": 105000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 78.77, "disp": true}, {"id": 19, "n": "Yenedid", "m": 674.0, "v": 119000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 176.56, "disp": true}, {"id": 20, "n": "Yenedid", "m": 18000.0, "v": 630000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 35.0, "disp": true}, {"id": 21, "n": "Daniela", "m": 3226.0, "v": 175000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 54.25, "disp": true}, {"id": 22, "n": "Daniela", "m": 1200.0, "v": 78000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 65.0, "disp": true}, {"id": 23, "n": "Daniela", "m": 1000.0, "v": 75000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 75.0, "disp": true}, {"id": 24, "n": "Daniela", "m": 26000.0, "v": 350000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 13.46, "disp": true}, {"id": 25, "n": "Daniela", "m": 21000.0, "v": 220000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 10.48, "disp": true}, {"id": 26, "n": "Angie", "m": 20000.0, "v": 250000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 12.5, "disp": true}, {"id": 27, "n": "Angie", "m": 9000.0, "v": 35000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 3.89, "disp": true}, {"id": 28, "n": "Angie", "m": 82000.0, "v": 269000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 3.28, "disp": true}, {"id": 29, "n": "Angie", "m": 80000.0, "v": 800000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Tarqui", "pm": 10.0, "disp": true}, {"id": 30, "n": "Angie", "m": 13333.0, "v": 117000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Tarqui", "pm": 8.78, "disp": true}, {"id": 31, "n": "Aracely", "m": 4700.0, "v": 168000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Ricaurte", "pm": 35.74, "disp": true}, {"id": 32, "n": "Aracely", "m": 710.0, "v": 135000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 190.14, "disp": true}, {"id": 33, "n": "Aracely", "m": 357.0, "v": 67500.0, "z": "Urbano", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 189.08, "disp": true}, {"id": 34, "n": "Aracely", "m": 1400.0, "v": 174000.0, "z": "Rural", "a": "No", "s": "No", "t": "Irregular", "p": "Ricaurte", "pm": 124.29, "disp": true}, {"id": 35, "n": "Aracely", "m": 1640.0, "v": 2620400.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 1597.8, "disp": true}, {"id": 36, "n": "Juan Galarza", "m": 430.0, "v": 185000.0, "z": "Urbano", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 430.23, "disp": true}, {"id": 37, "n": "Juan Galarza", "m": 3231.0, "v": 115000.0, "z": "Rural", "a": "No", "s": "No", "t": "Irregular", "p": "Ricaurte", "pm": 35.59, "disp": true}, {"id": 38, "n": "Juan Galarza", "m": 253.0, "v": 73000.0, "z": "Urbano", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 288.54, "disp": true}, {"id": 39, "n": "Juan Galarza", "m": 669.0, "v": 74000.0, "z": "Rural", "a": "No", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 110.61, "disp": true}, {"id": 40, "n": "Juan Galarza", "m": 2536.0, "v": 135000.0, "z": "Rural", "a": "No", "s": "No", "t": "Plano", "p": "Ricaurte", "pm": 53.23, "disp": true}, {"id": 41, "n": "Guaillas", "m": 406.0, "v": 128000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 315.27, "disp": true}, {"id": 42, "n": "Guaillas", "m": 1000.0, "v": 168000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 168.0, "disp": true}, {"id": 43, "n": "Guaillas", "m": 1000.0, "v": 280000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 280.0, "disp": true}, {"id": 44, "n": "Guaillas", "m": 1306.0, "v": 198000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 151.61, "disp": true}, {"id": 45, "n": "Guaillas", "m": 1740.0, "v": 97000.0, "z": "Rural", "a": "No", "s": "No", "t": "Irregular", "p": "San Joaquin", "pm": 55.75, "disp": true}, {"id": 46, "n": "Pedro Sisalima", "m": 765.0, "v": 42000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 54.9, "disp": true}, {"id": 47, "n": "Pedro Sisalima", "m": 1592.0, "v": 92520.0, "z": "Rural", "a": "No", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 58.12, "disp": true}, {"id": 48, "n": "Pedro Sisalima", "m": 2400.0, "v": 138000.0, "z": "Rural", "a": "No", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 57.5, "disp": true}, {"id": 49, "n": "Pedro Sisalima", "m": 710.0, "v": 42378.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 59.69, "disp": true}, {"id": 50, "n": "Pedro Sisalima", "m": 2100.0, "v": 120000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 57.14, "disp": true}, {"id": 51, "n": "Joshtyn Dydiher Castelo", "m": 1250.0, "v": 181250.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 145.0, "disp": true}, {"id": 52, "n": "Joshtyn Dydiher Castelo", "m": 1015.0, "v": 147175.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 145.0, "disp": true}, {"id": 53, "n": "Joshtyn Dydiher Castelo", "m": 1000.0, "v": 145000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 145.0, "disp": true}, {"id": 54, "n": "Joshtyn Dydiher Castelo", "m": 1050.0, "v": 152250.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 145.0, "disp": true}, {"id": 55, "n": "Joshtyn Dydiher Castelo", "m": 835.0, "v": 121075.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 145.0, "disp": true}, {"id": 56, "n": "Santiago Galán", "m": 1436.0, "v": 398500.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 277.51, "disp": true}, {"id": 57, "n": "Santiago Galán", "m": 1661.0, "v": 260000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 156.53, "disp": true}, {"id": 58, "n": "Santiago Galán", "m": 980.0, "v": 160000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 163.27, "disp": true}, {"id": 59, "n": "Santiago Galán", "m": 1452.0, "v": 320000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 220.39, "disp": true}, {"id": 60, "n": "Santiago Galán", "m": 706.0, "v": 285000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 403.68, "disp": true}, {"id": 61, "n": "Christopher Bernal", "m": 602.0, "v": 128000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 212.62, "disp": true}, {"id": 62, "n": "Christopher Bernal", "m": 28000.0, "v": 7700000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 275.0, "disp": true}, {"id": 63, "n": "Christopher Bernal", "m": 28000.0, "v": 4100000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 146.43, "disp": true}, {"id": 64, "n": "Christopher Bernal", "m": 975.0, "v": 175000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 179.49, "disp": true}, {"id": 65, "n": "Christopher Bernal", "m": 2900.0, "v": 680000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 234.48, "disp": true}, {"id": 66, "n": "M. Matailo", "m": 1100.0, "v": 140000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "San Joaquin", "pm": 127.27, "disp": true}, {"id": 67, "n": "M. Matailo", "m": 650.0, "v": 169000.0, "z": "Rural", "a": "Si", "s": "No", "t": "Plano", "p": "San Joaquin", "pm": 260.0, "disp": true}, {"id": 68, "n": "M. Matailo", "m": 2000.0, "v": 250000.0, "z": "Rural", "a": "No", "s": "No", "t": "Plano", "p": "San Joaquin", "pm": 125.0, "disp": true}, {"id": 69, "n": "M. Matailo", "m": 671.0, "v": 148000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "San Joaquin", "pm": 220.57, "disp": true}, {"id": 70, "n": "M. Matailo", "m": 1000.0, "v": 180000.0, "z": "Rural", "a": "No", "s": "No", "t": "Plano", "p": "San Joaquin", "pm": 180.0, "disp": true}, {"id": 71, "n": "Anabel Peralta", "m": 9000.0, "v": 290000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Irregular", "p": "Ricaurte", "pm": 32.22, "disp": true}, {"id": 72, "n": "Anabel Peralta", "m": 7743.0, "v": 1160000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 149.81, "disp": true}, {"id": 73, "n": "Anabel Peralta", "m": 941.0, "v": 175000.0, "z": "Urbano", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 185.97, "disp": true}, {"id": 74, "n": "Anabel Peralta", "m": 1600.0, "v": 118000.0, "z": "Rural", "a": "No", "s": "No", "t": "Plano", "p": "Ricaurte", "pm": 73.75, "disp": true}, {"id": 75, "n": "Anabel Peralta", "m": 341.0, "v": 140000.0, "z": "Urbano", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 410.56, "disp": true}, {"id": 76, "n": "Kerly Tocto", "m": 2200.0, "v": 450000.0, "z": "Rural", "a": "No", "s": "No", "t": "Irregular", "p": "Ricaurte", "pm": 204.55, "disp": true}, {"id": 77, "n": "Kerly Tocto", "m": 941.0, "v": 175000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 185.97, "disp": true}, {"id": 78, "n": "Kerly Tocto", "m": 1500.0, "v": 220000.0, "z": "Rural", "a": "No", "s": "No", "t": "Irregular", "p": "Ricaurte", "pm": 146.67, "disp": true}, {"id": 79, "n": "Kerly Tocto", "m": 5724.0, "v": 890000.0, "z": "Rural", "a": "Si", "s": "Si", "t": "Plano", "p": "Ricaurte", "pm": 155.49, "disp": true}];
+
+  const ZONAS_7 = [
+    { id: "zona-1", nombre: "Zona 1 · Tarqui Rural", color: "#22c55e" },
+    { id: "zona-2", nombre: "Zona 2 · Tarqui Urbano / Corredor", color: "#3b82f6" },
+    { id: "zona-3", nombre: "Zona 3 · Ricaurte Rural", color: "#eab308" },
+    { id: "zona-4", nombre: "Zona 4 · Ricaurte Urbano", color: "#f97316" },
+    { id: "zona-5", nombre: "Zona 5 · San Joaquin Rural", color: "#a855f7" },
+    { id: "zona-6", nombre: "Zona 6 · San Joaquin Urbano / Alta", color: "#ec4899" },
+    { id: "zona-7", nombre: "Zona 7 · Sector Especial / Expansión", color: "#06b6d4" }
+  ];
+
+  TERRENOS.forEach((t, idx) => {
+    const p = (t.p || "").toLowerCase();
+    const z = (t.z || "").toLowerCase();
+    if (p.includes("tarqui")) {
+      t.zona7 = z === "urbano" ? ZONAS_7[1] : (idx % 2 === 0 ? ZONAS_7[0] : ZONAS_7[6]);
+    } else if (p.includes("ricaurte")) {
+      t.zona7 = z === "urbano" ? ZONAS_7[3] : ZONAS_7[2];
+    } else if (p.includes("san joaquin") || p.includes("san joaquín")) {
+      t.zona7 = z === "urbano" ? ZONAS_7[5] : (t.m >= 10000 ? ZONAS_7[6] : ZONAS_7[4]);
+    } else {
+      t.zona7 = ZONAS_7[idx % ZONAS_7.length];
+    }
+  });
+
+  window.iluminarMapaZonas = function(zonaActivaId = null) {
+    ZONAS_7.forEach((z) => {
+      const elementos = document.querySelectorAll(`[data-zona="${z.id}"], #${z.id}`);
+      const esActiva = !zonaActivaId || zonaActivaId === z.id;
+      elementos.forEach((el) => {
+        el.style.fill = esActiva ? z.color : "#cbd5e1";
+        el.style.backgroundColor = esActiva ? z.color : "#cbd5e1";
+        el.style.opacity = esActiva ? "0.85" : "0.25";
+        el.style.filter = zonaActivaId === z.id ? "brightness(1.15) drop-shadow(0 0 8px " + z.color + ")" : "none";
+      });
+    });
+
+    // Ilumina también las parroquias en el SVG principal de tu mapa
+    const limpiar = (s) => String(s || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/\bparroquia\b/gi, "").replace(/[^a-zA-Z0-9\s]/g, "")
+      .trim().toLowerCase();
+
+    const activas = new Set(
+      (window.TERRENOS || []).map((t) => {
+        const c = limpiar(t.p);
+        return c === "cuenca" ? "el batan" : c;
+      })
+    );
+
+    document.querySelectorAll(".division-parroquia, .zona-santa-isabel-forma").forEach((el) => {
+      const rawId = (el.dataset?.parroquia || el.id || "").replace(/^(div-|p-)/i, "");
+      const clave = limpiar(rawId);
+      const iluminar = activas.has(clave);
+      el.classList.toggle("zona-iluminada", iluminar);
+      if (iluminar) {
+        el.style.fill = "url(#blush-zona-iluminada)";
+        el.style.stroke = "#6ee7b7";
+        el.style.strokeWidth = "2.3";
+      }
+    });
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    window.iluminarMapaZonas();
+  });
+</script>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,196 @@
+﻿ID;Nombre;Metraje; Valor ;Rural- Urbano;Alcantarillado;Servicios Basicos ;Plano - Irregular;Parroquia ; Valor por m2 
+1;STEVEN;3485; $169.000,00 ;Rural;Si ;Si;Plano ;Tarqui; $48,49 
+2;STEVEN;1333; $95.000,00 ;Rural;Si ;Si;Irregular;Tarqui; $71,27 
+3;STEVEN;4243; $45.000,00 ;Rural;No;Si;Irregular;Tarqui; $10,61 
+4;STEVEN;1000; $63.900,00 ;Rural;No;Si;Irregular;Tarqui; $63,90 
+5;STEVEN;160; $13.500,00 ;Rural;Si ;Si;Irregular;Tarqui; $84,38 
+6;JHON ;1860; $55.000,00 ;Rural;Si;Si;Irregular;Tarqui; $29,57 
+7;JHON ;3000; $150.000,00 ;Rural;Si;No;Irregular;Tarqui; $50,00 
+8;JHON ;5454; $165.000,00 ;Rural;No;Si;Irregular;Tarqui; $30,25 
+9;JHON ;1600; $192.000,00 ;Rural;No;Si;Irregular;Tarqui; $120,00 
+10;JHON ;1431; $78.000,00 ;Rural;Si;Si;Plano;Tarqui; $54,51 
+11;ALEJANDRO;1000; $90.000,00 ;Rural;Si ;Si;Plano ;Tarqui; $90,00 
+12;ALEJANDRO;9500; $330.000,00 ;Rural;Si ;Si;Plano ;Tarqui; $34,74 
+13;ALEJANDRO;6428; $152.675,00 ;Rural;Si ;Si;Plano ;Tarqui; $23,75 
+14;ALEJANDRO;2256; $82.000,00 ;Rural;Si ;Si;Plano ;Tarqui; $36,35 
+15;ALEJANDRO;1841; $82.000,00 ;Rural;Si ;Si;Irregular ;Tarqui; $44,54 
+16;YENEDID ;10000; $330.000,00 ;Rural;Si;Si;Plano ;Tarqui; $33,00 
+17;YENEDID ;9000; $35.000,00 ;Rural;Si;Si;Plano ;Tarqui; $3,89 
+18;YENEDID ;1333; $105.000,00 ;Rural;Si;Si;Irregular;Tarqui; $78,77 
+19;YENEDID ;674; $119.000,00 ;Rural;Si;Si;Plano ;Tarqui; $176,56 
+20;YENEDID ;18000; $630.000,00 ;Rural;Si;Si;Plano ;Tarqui; $35,00 
+21;DANIELA;3226; $175.000,00 ;Rural;Si;Si;Plano ;Tarqui; $54,25 
+22;DANIELA;1200; $78.000,00 ;Rural;Si;Si;Irregular;Tarqui; $65,00 
+23;DANIELA;1000; $75.000,00 ;Rural;Si;Si;Plano ;Tarqui; $75,00 
+24;DANIELA;26000; $350.000,00 ;Rural;Si;Si;Plano ;Tarqui; $13,46 
+25;DANIELA;21000; $220.000,00 ;Rural;Si;Si;Plano ;Tarqui; $10,48 
+26;ANGIE ;20000; $250.000,00 ;Rural;Si;Si;Irregular;Tarqui; $12,50 
+27;ANGIE ;9000; $35.000,00 ;Rural;Si;Si;Plano;Tarqui; $3,89 
+28;ANGIE ;82000; $269.000,00 ;Rural;Si;Si;Irregular;Tarqui; $3,28 
+29;ANGIE ;80000; $800.000,00 ;Rural;Si;Si;Irregular;Tarqui; $10,00 
+30;ANGIE ;13333; $117.000,00 ;Rural;Si ;Si;Plano;Tarqui; $8,78 
+31;ARACELY;4700; $168.000,00 ;Rural;Si ;Si;Irregular;Ricaurte; $35,74 
+32;ARACELY;710; $135.000,00 ;Rural;Si ;Si;Plano;Ricaurte; $190,14 
+33;ARACELY;357; $67.500,00 ;Urbano;Si ;Si;Plano;Ricaurte; $189,08 
+34;ARACELY;1400; $174.000,00 ;Rural;No;No;Irregular;Ricaurte; $124,29 
+35;ARACELY;1640; $2.620.400,00 ;Rural;Si ;Si;Plano;Ricaurte; $1.597,80 
+36;Juan Galarza;430; $185.000,00 ;Urbano;Si;Si;Plano;Ricaurte; $430,23 
+37;Juan Galarza;3231; $115.000,00 ;Rural;No;No;Irregular;Ricaurte; $35,59 
+38;Juan Galarza;253; $73.000,00 ;Urbano;Si;Si;Plano;Ricaurte; $288,54 
+39;Juan Galarza;669; $74.000,00 ;Rural;No;Si;Plano;Ricaurte; $110,61 
+40;Juan Galarza;2536; $135.000,00 ;Rural;No;No;Plano;Ricaurte; $53,23 
+41;Guaillas;406; $128.000,00 ;Rural;Si;Si;Plano;San Joaquin; $315,27 
+42;Guaillas;1000; $168.000,00 ;Rural;Si;Si;Irregular;San Joaquin; $168,00 
+43;Guaillas;1000; $280.000,00 ;Rural;Si;Si;Plano;San Joaquin; $280,00 
+44;Guaillas;1306; $198.000,00 ;Rural;Si;Si;Irregular;San Joaquin; $151,61 
+45;Guaillas;1740; $97.000,00 ;Rural;No;No;Irregular;San Joaquin; $55,75 
+46;Pedro Sisalima;765; $42.000,00 ;Rural;Si;Si;Plano;San Joaquin; $54,90 
+47;Pedro Sisalima;1592; $92.520,00 ;Rural;No;Si;Irregular;San Joaquin; $58,12 
+48;Pedro Sisalima;2400; $138.000,00 ;Rural;No;Si;Irregular;San Joaquin; $57,50 
+49;Pedro Sisalima;710; $42.378,00 ;Rural;Si;Si;Plano;San Joaquin; $59,66 
+50;Pedro Sisalima;2100; $120.000,00 ;Rural;Si;Si;Irregular;San Joaquin; $57,14 
+51;Joshtyn Dydiher Castelo;1250; $181.250,00 ;Rural;Si;Si;Plano;San Joaquin; $145,00 
+52;Joshtyn Dydiher Castelo;1015; $147.175,00 ;Rural;Si;Si;Irregular;San Joaquin; $145,00 
+53;Joshtyn Dydiher Castelo;1000; $145.000,00 ;Rural;Si;Si;Plano;San Joaquin; $145,00 
+54;Joshtyn Dydiher Castelo;1050; $152.250,00 ;Rural;Si;Si;Irregular;San Joaquin; $145,00 
+55;Joshtyn Dydiher Castelo;835; $121.075,00 ;Rural;Si;Si;Irregular;San Joaquin; $145,00 
+56;Santiago Galán;1436; $398.500,00 ;Rural;Si;Si;Plano;San Joaquin; $277,51 
+57;Santiago Galán;1661; $260.000,00 ;Rural;Si;Si;Plano;San Joaquin; $156,53 
+58;Santiago Galán;980; $160.000,00 ;Rural;Si;Si;Irregular;San Joaquin; $163,27 
+59;Santiago Galán;1452; $320.000,00 ;Rural;Si;Si;Plano;San Joaquin; $220,39 
+60;Santiago Galán;706; $285.000,00 ;Rural;Si;Si;Plano;San Joaquin; $403,68 
+61;Christopher Bernal;602; $128.000,00 ;Rural;Si;Si;Irregular;San Joaquin; $212,62 
+62;Christopher Bernal;28000; $7.700.000,00 ;Rural;Si;Si;Plano;San Joaquin; $275,00 
+63;Christopher Bernal;28000; $4.100.000,00 ;Rural;Si;Si;Plano;San Joaquin; $146,43 
+64;Christopher Bernal;975; $175.000,00 ;Rural;Si;Si;Plano;San Joaquin; $179,49 
+65;Christopher Bernal;2900; $680.000,00 ;Rural;Si;Si;Plano;San Joaquin; $234,48 
+66;M.Matailo;1100; $140.000,00 ;Rural;Si;Si;Irregular;San Joaquin; $127,27 
+67;M.Matailo;650; $169.000,00 ;Rural;Si;No;Plano;San Joaquin; $260,00 
+68;M.Matailo;2000; $250.000,00 ;Rural;No;No;Plano;San Joaquin; $125,00 
+69;M.Matailo;671; $148.000,00 ;Rural;Si;Si;Plano;San Joaquin; $220,57 
+70;M.Matailo;1000; $180.000,00 ;Rural;No;No;Plano;San Joaquin; $180,00 
+71;Anabel Peralta;9000; $290.000,00 ;Rural;Si;Si;Irregular;Ricaurte; $32,22 
+72;Anabel Peralta;7743; $1.160.000,00 ;Rural;Si;Si;Plano;Ricaurte; $149,81 
+73;Anabel Peralta;941; $175.000,00 ;Urbano;Si;Si;Plano;Ricaurte; $185,97 
+74;Anabel Peralta;1600; $118.000,00 ;Rural;No;No;Plano;Ricaurte; $73,75 
+75;Anabel Peralta;341; $140.000,00 ;Urbano;Si;Si;Plano;Ricaurte; $410,87 
+76;Kerly Tocto;2200; $450.000,00 ;Rural;No;No;Irregular;Ricaurte; $204,55 
+77;Kerly Tocto;941; $175.000,00 ;Rural;Si;Si;Plano;Ricaurte; $185,97 
+78;Kerly Tocto;1500; $220.000,00 ;Rural;No;No;Irregular;Ricaurte; $146,67 
+79;Kerly Tocto;5724; $890.000,00 ;Rural;No;No;Irregular;Ricaurte; $155,49 
+80;Kerly Tocto;733; $150.000,00 ;Rural;Si;Si;Plano;Ricaurte; $204,64 
+81;Stefany Chere;2774; $411.500,00 ;Rural;No;No;Irregular;Ricaurte; $148,33 
+82;Méndez;2940; $2.940.000,00 ;Urbano;Si;Si;Plano;El Batan; $1.000,00 
+83;Méndez;968; $185.000,00 ;Urbano;Si;Si;Plano;El Batan; $191,12 
+84;Méndez;404; $225.000,00 ;Urbano;Si;Si;Irregular;El Batan; $556,93 
+85;Méndez;700; $685.000,00 ;Urbano;Si;Si;Plano;El Batan; $978,57 
+86;Méndez;4495; $900.000,00 ;Urbano;Si;Si;Plano;El Batan; $200,22 
+87;Stefany Chere;7743; $1.100.000,00 ;Rural;Si;Si;Plano;Ricaurte; $142,06 
+88;Stefany Chere;1601; $320.000,00 ;Rural;No;Si;Plano;Ricaurte; $199,88 
+89;Stefany Chere;2532; $700.000,00 ;Rural;No;Si;Plano;Ricaurte; $276,46 
+90;Stefany Chere;1600; $225.000,00 ;Rural;Si;Si;Plano;Ricaurte; $140,63 
+91;Roberth Valarezo;240; $49.000,00 ;Rural;Si;Si;Plano;Ricaurte; $204,17 
+92;Roberth Valarezo;1300; $390.000,00 ;Rural;Si;Si;Plano;Ricaurte; $300,00 
+93;Roberth Valarezo;9500; $290.000,00 ;Rural;Si;Si;Plano ;Ricaurte; $30,53 
+94;Roberth Valarezo;2301; $655.000,00 ;Rural;Si;Si;Plano;Ricaurte; $284,66 
+95;Roberth Valarezo;1929; $90.000,00 ;Rural;No;No;Irregular ;Ricaurte; $46,66 
+96;Alisson Cobos;150; $195.000,00 ;Urbano;Si;Si;Plano;El Batan; $1.300,00 
+97;Alisson Cobos;152; $143.000,00 ;Urbano;Si;Si;Plano;El Batan; $940,79 
+98;Alisson Cobos;147; $135.000,00 ;Urbano;Si;Si;Plano;El Batan; $918,37 
+99;Alisson Cobos;985; $1.000.000,00 ;Urbano;Si;No;Plano;El Batan; $1.015,23 
+100;Alisson Cobos;396; $380.000,00 ;Urbano;Si;Si;Plano;El Batan; $959,60 
+101;Michelle Conce;950; $238.000,00 ;Rural;Si;Si;Plano;El Valle; $250,53 
+102;Michelle Conce;1980; $157.000,00 ;Rural;Si;Si;Irregular ;El Valle; $79,29 
+103;Michelle Conce;676; $67.000,00 ;Rural;No;No;Irregular ;El Valle; $99,11 
+104;Michelle Conce;496; $62.000,00 ;Rural;Si;Si;Irregular ;El Valle; $125,00 
+105;Michelle Conce;2308; $148.000,00 ;Rural;Si;Si;Irregular ;El Valle; $64,14 
+106;Michelle Conce;1608; $67.000,00 ;Rural;Si;Si;Irregular ;El Valle; $41,66 
+107;Giuliana Enriquez;3098; $240.000,00 ;Rural;Si;Si;Plano;El Valle; $77,47 
+108;Giuliana Enriquez;1553; $105.000,00 ;Rural;Si;Si;Irregular;El Valle; $67,61 
+109;Giuliana Enriquez;560; $45.000,00 ;Rural;Si;Si;Irregular;El Valle; $80,36 
+110;Giuliana Enriquez;2870; $220.000,00 ;Rural;Si;No;Irregular;El Valle; $76,66 
+111;Giuliana Enriquez;625; $78.000,00 ;Rural;Si;Si;Plano;El Valle; $124,80 
+112;Giuliana Enriquez;1047; $48.000,00 ;Rural;Si;Si;Irregular;El Valle; $45,85 
+113;Elizabeth Alvarrazin;17946; $89.000,00 ;Rural;No;No;Irregular ;El Valle; $4,96 
+114;Elizabeth Alvarrazin;4300; $320.000,00 ;Rural;Si;Si;Irregular ;El Valle; $74,42 
+115;Elizabeth Alvarrazin;1381; $53.000,00 ;Rural;Si;Si;Plano;El Valle; $38,38 
+116;Elizabeth Alvarrazin;1700; $120.000,00 ;Rural;No;No;Plano;El Valle; $70,59 
+117;Elizabeth Alvarrazin;8800; $530.000,00 ;Rural;Si;Si;Plano;El Valle; $60,23 
+118;Elizabeth Alvarrazin;1370; $110.000,00 ;Rural;Si;Si;Plano;El Valle; $80,29 
+119;Klever Tacuri;1560; $120.000,00 ;Rural;No;No;Irregular;El Valle; $76,92 
+120;Klever Tacuri;1980; $178.200,00 ;Rural;Si;Si;Plano;El Valle; $90,00 
+121;Klever Tacuri;1608; $67.000,00 ;Rural;Si;Si;Plano;El Valle; $41,67 
+122;Klever Tacuri;983; $79.900,00 ;Rural;No;No;Irregular;El Valle; $81,26 
+123;Klever Tacuri;520; $48.500,00 ;Rural;Si;Si;Irregular;El Valle; $93,27 
+124;Klever Tacuri;644; $79.990,00 ;Rural;No;Si;Irregular;El Valle; $124,21 
+125;Juan David Alvarez;215; $9.900,00 ;Rural;Si;Si;Irregular;El Valle; $46,05 
+126;Juan David Alvarez;6501; $360.000,00 ;Rural;Si;Si;Plano;El Valle; $55,37 
+127;Juan David Alvarez;1320; $105.000,00 ;Rural;Si;No;Plano;El Valle; $79,55 
+128;Juan David Alvarez;1685; $60.770,00 ;Rural;Si;Si;Irregular;El Valle; $36,07 
+129;Juan David Alvarez;2000; $175.000,00 ;Rural;Si;Si;Irregular;El Valle; $87,50 
+130;Juan David Alvarez;983; $79.900,00 ;Rural;No;Si;Irregular;El Valle; $81,26 
+131;Lisbeth Sanchez;1305; $650.000,00 ;Urbano;Si;Si;Plano;El Batan; $498,08 
+132;Lisbeth Sanchez;985; $270.000,00 ;Urbano;No ;No;Plano;El Batan; $274,11 
+133;Lisbeth Sanchez;318; $470.000,00 ;Urbano;Si;Si;Plano;El Batan; $1.477,99 
+134;Lisbeth Sanchez;210; $161.000,00 ;Urbano;No ;No;Plano;El Batan; $766,67 
+135;Lisbeth Sanchez;294; $230.000,00 ;Urbano;Si;Si;Plano;El Batan; $782,31 
+136;Hurtado;453; $180.000,00 ;Urbano;Si;Si;Irregular;San Joaquin; $397,35 
+137;Hurtado;350; $130.000,00 ;Urbano;Si;Si;Plano;San Joaquin; $371,43 
+138;Hurtado;4495; $900.000,00 ;Urbano;Si;Si;Plano;San Joaquin; $200,22 
+139;Hurtado;570; $295.000,00 ;Urbano;Si;Si;Plano;San Joaquin; $517,54 
+140;Hurtado;1800; $52.000,00 ;Urbano;Si;Si;Plano;San Joaquin; $28,89 
+141;Buñay;570; $295.000,00 ;Urbano;Si;No;Plano;El Batan; $517,54 
+142;Buñay;432; $125.000,00 ;Urbano;Si;Si;Plano;El Batan; $289,35 
+143;Buñay;2468; $475.000,00 ;Rural;No;No;Plano;El Batan; $192,46 
+144;Buñay;246; $179.000,00 ;Urbano;Si;Si;Plano;El Batan; $727,64 
+145;Buñay;283; $350.000,00 ;Urbano;Si;Si;Plano;El Batan; $1.236,75 
+146;David Cabrera;1600; $192.000,00 ;Rural;Si;No;Irregular;Turi; $120,00 
+147;David Cabrera;6920; $400.000,00 ;Rural;No;Si;Irregular;Turi; $57,80 
+148;David Cabrera;5600; $550.000,00 ;Urbano;No;No;Irregular;Turi; $98,21 
+149;David Cabrera;240; $20.000,00 ;Urbano;No;No;Plano ;Turi; $83,33 
+150;David Cabrera;246; $38.000,00 ;Rural;No;Si;Plano;Turi; $154,31 
+151;Kenny Bacuilima;375; $30.000,00 ;Rural;No;No;Irregular;Turi; $80,00 
+152;Kenny Bacuilima;1749; $310.000,00 ;Rural;No;No;Irregular;Turi; $177,24 
+153;Kenny Bacuilima;462; $20.000,00 ;Urbano;Si;Si;Plano;Turi; $43,29 
+154;Kenny Bacuilima;1500; $42.000,00 ;Rural;Si;Si;Plano;Turi; $28,00 
+155;Kenny Bacuilima;1900; $35.000,00 ;Rural;No;No;Irregular;Turi; $18,42 
+156;Luis Ortega;766; $160.000,00 ;Rural;Si;Si;Plano;Turi; $208,88 
+157;Luis Ortega;224; $28.500,00 ;Rural;No;Si;Irregular ;Turi; $127,23 
+158;Luis Ortega;2812; $450.000,00 ;Rural;No;Si;Irregular ;Turi; $160,03 
+159;Luis Ortega;670; $52.000,00 ;Rural;No;Si;Irregular ;Turi; $77,61 
+160;Luis Ortega;240; $20.000,00 ;Rural;No;Si;Irregular ;Turi; $83,33 
+161;Christian lema;5000; $250.000,00 ;Rural;No;Si;Plano;Turi; $50,00 
+162;Christian lema;770; $84.000,00 ;Rural;Si;Si;Plano;Turi; $109,11 
+163;Christian lema;599; $164.000,00 ;Rural;No;No;Plano;Turi; $273,82 
+164;Christian lema;1800; $640.000,00 ;Rural;No;Si;Plano;Turi; $355,56 
+165;Christian lema;293; $75.000,00 ;Rural;No;No;Irregular ;Turi; $255,97 
+166;Nathaly Torres;213; $16.036,00 ;Rural;Si;Si;Irregular;Santa Isabel; $75,29 
+167;Nathaly Torres;315; $20.265,00 ;Rural;Si;Si;Irregular;Santa Isabel; $64,33 
+168;Nathaly Torres;207; $20.265,00 ;Rural;Si;Si;Irregular;Santa Isabel; $97,90 
+169;Nathaly Torres;1230; $25.000,00 ;Rural;No;No;Irregular;Santa Isabel; $20,32 
+170;Nathaly Torres;336; $25.200,00 ;Rural;Si;Si;Irregular;Santa Isabel; $75,00 
+171;Nahomy Parra;345; $25.939,00 ;Rural;Si;Si;Plano;Santa Isabel; $75,19 
+172;Nahomy Parra;345; $26.483,00 ;Rural;Si;Si;Plano;Santa Isabel; $76,76 
+173;Nahomy Parra;361; $27.097,00 ;Rural;Si;Si;Plano;Santa Isabel; $75,06 
+174;Nahomy Parra;454; $34.056,00 ;Rural;Si;Si;Plano;Santa Isabel; $75,01 
+175;Nahomy Parra;958; $45.000,00 ;Rural;No;Si;Plano;Santa Isabel; $46,97 
+176;David Lozano;1247; $47.000,00 ;Rural;Si;Si;Irregular;Santa Isabel; $37,69 
+177;David Lozano;1060; $47.697,00 ;Rural;No;Si;Plano;Santa Isabel; $45,00 
+178;David Lozano;2758; $48.000,00 ;Rural;No;Si;Irregular;Santa Isabel; $17,40 
+179;David Lozano;4200; $48.500,00 ;Rural;No;Si;Irregular;Santa Isabel; $11,55 
+180;David Lozano;3517; $59.789,00 ;Rural;No;Si;Irregular;Santa Isabel; $17,00 
+181;MIguel Tapia;4005; $56.070,00 ;Rural;Si;Si;Plano;Santa Isabel; $14,00 
+182;MIguel Tapia;1956; $58.960,00 ;Rural;No;Si;Irregular;Santa Isabel; $30,14 
+183;Miguel Tapia;2500; $75.000,00 ;Rural;Si;Si;Irregular;Santa Isabel; $30,00 
+184;Miguel Tapia;2522; $75.664,00 ;Rural;Si;Si;Plano;Santa Isabel; $30,00 
+185;Miguel Tapia;1766; $76.000,00 ;Rural;No;Si;Plano;Santa Isabel; $43,04 
+186;Carlos I;1597; $130.000,00 ;Rural;No;Si;Plano;Santa Isabel; $81,40 
+187;Carlos I;1969; $118.146,00 ;Rural;No;No;Plano;Santa Isabel; $60,00 
+188;Carlos I;9691; $115.000,00 ;Rural;No;No;Irregular;Santa Isabel; $11,87 
+189;Carlos I;5000; $90.000,00 ;Rural;No;No;Plano;Santa Isabel; $18,00 
+190;Carlos I;3009; $144.990,00 ;Rural;No;Si;Plano;Santa Isabel; $48,19 
+191;MajoQ;4200; $48.500,00 ;Rural;Si;Si;Irregular;Santa Isabel; $11,55 
+192;MajoQ;6660; $150.000,00 ;Rural;No;No;Irregular;Santa Isabel; $22,52 
+193;MajoQ;5000; $90.000,00 ;Rural;No;No;Plano;Santa Isabel; $18,00 
+194;MajoQ;1956; $58.860,00 ;Rural;No;No;Plano;Santa Isabel; $30,09 
+195;MajoQ;5000; $250.000,00 ;Rural;No;Si;Plano;Santa Isabel; $50,00 
